@@ -1,0 +1,143 @@
+{
+  "$schema": "./schema.json",
+  "version": "2569-12",
+  "effective_date_th": "การ์ดบาป ประจำเดือนธันวาคม 69",
+  "applies_to_side_deck": true,
+  "status": "template",
+  "notes": "โครงสร้างเบื้องต้นจากภาพการ์ดบาป ธ.ค. 69 — รอจับคู่ card_id และชื่อการ์ดที่ถูกต้อง 100% หลังจากดึงฐานข้อมูลจาก bottcg.com/cards ใน Phase 1",
+  "expected_counts": {
+    "banned": 5,
+    "limited_1": 12,
+    "limited_2": 21,
+    "choice_groups": 4,
+    "deck_constraints": 4
+  },
+  "banned": [
+    { "card_id": null, "card_name": "TODO_BANNED_1" },
+    { "card_id": null, "card_name": "TODO_BANNED_2" },
+    { "card_id": null, "card_name": "TODO_BANNED_3" },
+    { "card_id": null, "card_name": "TODO_BANNED_4" },
+    { "card_id": null, "card_name": "TODO_BANNED_5" }
+  ],
+  "limited_1": [
+    { "card_id": null, "card_name": "TODO_LIMIT1_1" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_2" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_3" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_4" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_5" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_6" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_7" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_8" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_9" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_10" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_11" },
+    { "card_id": null, "card_name": "TODO_LIMIT1_12", "is_new": true }
+  ],
+  "limited_2": [
+    { "card_id": null, "card_name": "TODO_LIMIT2_1" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_2" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_3" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_4" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_5" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_6" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_7" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_8" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_9" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_10" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_11" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_12" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_13" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_14" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_15" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_16" },
+    { "card_id": null, "card_name": "TODO_LIMIT2_17", "is_new": true },
+    { "card_id": null, "card_name": "TODO_LIMIT2_18", "is_new": true },
+    { "card_id": null, "card_name": "TODO_LIMIT2_19", "is_new": true },
+    { "card_id": null, "card_name": "TODO_LIMIT2_20", "is_new": true },
+    { "card_id": null, "card_name": "TODO_LIMIT2_21", "is_new": true }
+  ],
+  "choice_groups": [
+    {
+      "group_id": "choice_1",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 1 (ซ้ายบน)",
+      "options": [
+        { "card_id": null, "card_name": "TODO_CHOICE1_A" },
+        { "card_id": null, "card_name": "TODO_CHOICE1_B" }
+      ]
+    },
+    {
+      "group_id": "choice_2",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 2 (ซ้ายล่าง)",
+      "options": [
+        { "card_id": null, "card_name": "TODO_CHOICE2_A" },
+        { "card_id": null, "card_name": "TODO_CHOICE2_B" }
+      ]
+    },
+    {
+      "group_id": "choice_3",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 3 (กลางบน)",
+      "options": [
+        { "card_id": null, "card_name": "TODO_CHOICE3_A" },
+        { "card_id": null, "card_name": "TODO_CHOICE3_B" }
+      ]
+    },
+    {
+      "group_id": "choice_4",
+      "rule_type": "choose_one_card",
+      "description": "เงื่อนไขพิเศษคู่ที่ 4 (กลางล่าง — ผูกกับเงื่อนไข ปิ๊ก)",
+      "options": [
+        { "card_id": null, "card_name": "TODO_CHOICE4_A", "is_new": true },
+        { "card_id": null, "card_name": "TODO_CHOICE4_B", "is_new": true }
+      ]
+    }
+  ],
+  "deck_constraints": [
+    {
+      "constraint_id": "pick_isan_slinger",
+      "trigger_cards": [
+        { "card_id": null, "card_name": "ปิ๊ก (TODO: verify exact card name)", "is_new": true }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "name_or_text_contains": "อีสานสวิงเกอร์"
+      },
+      "description_th": "หากใช้ [ปิ๊ก] ในเด็ค Avatar ทุกใบในเด็คต้องมีคำว่า [อีสานสวิงเกอร์] ในชื่อ หรือ Text box"
+    },
+    {
+      "constraint_id": "excalibur_round_table",
+      "trigger_cards": [
+        { "card_id": null, "card_name": "ดาบเอกซ์คาลิเบอร์ ONLY#1 (TODO: verify exact card name)" }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "name_or_text_contains": "อัศวินโต๊ะกลม"
+      },
+      "description_th": "หากใช้ [ดาบเอกซ์ฯ] ONLY#1 Avatar ทั้งเด็คต้องมีคำว่า \"อัศวินโต๊ะกลม\" ในชื่อ หรือ ใน Text box"
+    },
+    {
+      "constraint_id": "mia_symbol_constraint",
+      "trigger_cards": [
+        { "card_id": null, "card_name": "เมียฯ ONLY#1 (TODO: verify exact card name)" }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "symbol_or_text_contains_symbol": "TODO_VERIFY_SYMBOL_FROM_IMAGE"
+      },
+      "description_th": "หากใช้ [เมียฯ] ONLY#1 Avatar ทั้งเด็คต้องเป็น Symbol ตามที่กำหนด หรือมี Symbol นั้นใน Text box"
+    },
+    {
+      "constraint_id": "blood_pact_hell_symbol",
+      "trigger_cards": [
+        { "card_id": null, "card_name": "สัญญาเลือด ONLY#1 (TODO: verify exact card name)" }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "symbol_in": ["นรก"]
+      },
+      "description_th": "หากใช้ [สัญญาเลือด] ONLY#1 ในเด็คจะต้องมี Symbol เป็นเผ่า [นรก] เท่านั้น"
+    }
+  ]
+}

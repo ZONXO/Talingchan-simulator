@@ -1,0 +1,284 @@
+{
+  "$schema": "./schema.json",
+  "version": "2569-12",
+  "effective_date_th": "การ์ดบาป ประจำเดือนธันวาคม 69",
+  "applies_to_side_deck": true,
+  "status": "verified",
+  "notes": "ยืนยันครบ 100% ทุกช่องจากการ์ดจริงในฐานข้อมูล bottcg.com/cards (2,105 ใบ) เทียบกับภาพการ์ดบาป ประจำเดือนธันวาคม 69: banned 5/5, limited_1 12/12, limited_2 20/20 (ภาพ ธ.ค. 69 มี 20 ใบในหมวดใส่ได้ 2 ใบ), choice_groups 3/3 (6 options), deck_constraints 4/4 (ไม่มี card_id: null).",
+  "expected_counts": {
+    "banned": 5,
+    "limited_1": 12,
+    "limited_2": 20,
+    "choice_groups": 3,
+    "deck_constraints": 4
+  },
+  "banned": [
+    {
+      "card_id": "BT02-057",
+      "card_name": "ช็อตกัน นัยนาวุธ"
+    },
+    {
+      "card_id": "BT02-056",
+      "card_name": "ขวานเงิน"
+    },
+    {
+      "card_id": "BT04-025",
+      "card_name": "ครูแกง สอนเลข"
+    },
+    {
+      "card_id": "BT06-055",
+      "card_name": "ไสยเวท ย้อนกลับ"
+    },
+    {
+      "card_id": "BT04-041",
+      "card_name": "ล้มโต๊ะ"
+    }
+  ],
+  "limited_1": [
+    {
+      "card_id": "BT01-039",
+      "card_name": "เจ้ากล้าดียังไง"
+    },
+    {
+      "card_id": "BT01-042",
+      "card_name": "ริกกี้ นักปลอมแปลง"
+    },
+    {
+      "card_id": "BT08-056",
+      "card_name": "ลุ้นเยี่ยวเหนียว"
+    },
+    {
+      "card_id": "CC01-048",
+      "card_name": "น้ำซุปชาบู"
+    },
+    {
+      "card_id": "CC01-045",
+      "card_name": "กฎร้าน"
+    },
+    {
+      "card_id": "BT01-032",
+      "card_name": "นายนิรยบาล ตัวใหญ่พิเศษ"
+    },
+    {
+      "card_id": "KD01-020",
+      "card_name": "แอสการ์ดคือสถานที่ไม่ใช่ผู้คน"
+    },
+    {
+      "card_id": "BT04-028",
+      "card_name": "พญายักษ์ ทศกัณฑ์"
+    },
+    {
+      "card_id": "SD02-017",
+      "card_name": "ไม้เกาหลัง"
+    },
+    {
+      "card_id": "CC01-050",
+      "card_name": "SD Plaza สายเหนือเก่า"
+    },
+    {
+      "card_id": "CC01-049",
+      "card_name": "Micro Plaza สะพานพลาสติก"
+    },
+    {
+      "card_id": "BT06-031",
+      "card_name": "งี่เง่า และ งอแง",
+      "is_new": true
+    }
+  ],
+  "limited_2": [
+    {
+      "card_id": "KD04-019",
+      "card_name": "ชายจากอนาคต"
+    },
+    {
+      "card_id": "SD04-017",
+      "card_name": "เพื่อชาติ"
+    },
+    {
+      "card_id": "BT01-038",
+      "card_name": "ความเจริญ"
+    },
+    {
+      "card_id": "KD01-015",
+      "card_name": "เลือกมันสำหรับพวก จน !!!"
+    },
+    {
+      "card_id": "BT05-039",
+      "card_name": "กุมภกรรณ ทดน้ำ"
+    },
+    {
+      "card_id": "BT08-053",
+      "card_name": "การสละชีพของเทพธิดา"
+    },
+    {
+      "card_id": "BT05-017",
+      "card_name": "เจค นักฆ่ามือเก๋า"
+    },
+    {
+      "card_id": "CC01-002",
+      "card_name": "พระนารายณ์ เทพผู้พิทักษ์"
+    },
+    {
+      "card_id": "SD01-017",
+      "card_name": "อุบัติเหตุ!!!"
+    },
+    {
+      "card_id": "SD04-015",
+      "card_name": "ไอ นีด เมดิก"
+    },
+    {
+      "card_id": "BT01-012",
+      "card_name": "ลูกแม่ศรีนวล"
+    },
+    {
+      "card_id": "BT04-004",
+      "card_name": "อีช่า - สาวน้อยคนเก่ง"
+    },
+    {
+      "card_id": "BT02-054",
+      "card_name": "ไปเลยมอนตี้"
+    },
+    {
+      "card_id": "BT05-016",
+      "card_name": "โคลัมบัส นักท่องเรือ"
+    },
+    {
+      "card_id": "BT06-006",
+      "card_name": "อาเธอร์ ราชาแห่งอัศวินโต๊ะกลม"
+    },
+    {
+      "card_id": "BT08-041",
+      "card_name": "ศาสตราจารย์วานร",
+      "is_new": true
+    },
+    {
+      "card_id": "BT05-045",
+      "card_name": "นินจาไร้นาม",
+      "is_new": true
+    },
+    {
+      "card_id": "BT08-038",
+      "card_name": "มณโฑ ราชินีเหล่ายักษ์",
+      "is_new": true
+    },
+    {
+      "card_id": "BT08-010",
+      "card_name": "เซอร์นัท ดาบแห่งแสงอรุณ",
+      "is_new": true
+    },
+    {
+      "card_id": "BT05-066",
+      "card_name": "มนุษย์ดัดแปลง",
+      "is_new": true
+    }
+  ],
+  "choice_groups": [
+    {
+      "group_id": "choice_1",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 1 (ซ้ายบน)",
+      "options": [
+        {
+          "card_id": "BT01-039",
+          "card_name": "เจ้ากล้าดียังไง"
+        },
+        {
+          "card_id": "BT01-042",
+          "card_name": "ริกกี้ นักปลอมแปลง"
+        }
+      ]
+    },
+    {
+      "group_id": "choice_2",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 2 (ซ้ายล่าง)",
+      "options": [
+        {
+          "card_id": "BT07-023",
+          "card_name": "พี่หน่วง พิธีกรผมสวย"
+        },
+        {
+          "card_id": "KD01-015",
+          "card_name": "เลือกมันสำหรับพวก จน !!!"
+        }
+      ]
+    },
+    {
+      "group_id": "choice_3",
+      "rule_type": "choose_one_card",
+      "description": "คู่เลือกใส่ที่ 3 (กลางบน)",
+      "options": [
+        {
+          "card_id": "BT07-067",
+          "card_name": "หมู่บ้านเห็ด"
+        },
+        {
+          "card_id": "BT09-055",
+          "card_name": "คาถา เสกควายเข้าท้อง"
+        }
+      ]
+    }
+  ],
+  "deck_constraints": [
+    {
+      "constraint_id": "pick_isan_slinger",
+      "trigger_cards": [
+        {
+          "card_id": "BT08-024",
+          "card_name": "อีสานสลิงเกอร์ ปิ๊ก",
+          "is_new": true
+        }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "name_or_text_contains": "อีสานสลิงเกอร์"
+      },
+      "description_th": "หากใช้ [ปิ๊ก] ในเด็ค Avatar ทุกใบในเด็คต้องมีคำว่า [อีสานสลิงเกอร์] ในชื่อ หรือ Text box",
+      "notes": "ภาพตัวอย่างประกอบเงื่อนไขแสดง อีสานสลิงเกอร์ ปิ๊ก (BT08-024), อีสานสลิงเกอร์ เปอร์ (BT08-026), และ พระอีสาน (BT10-033)"
+    },
+    {
+      "constraint_id": "excalibur_round_table",
+      "trigger_cards": [
+        {
+          "card_id": "BT08-060",
+          "card_name": "ดาบศักดิ์สิทธิ์ เอกซ์คาลิเบอร์"
+        }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "name_or_text_contains": "อัศวินโต๊ะกลม"
+      },
+      "description_th": "หากใช้ [ดาบเอกซ์ฯ] ONLY#1 Avatar ทั้งเด็คต้องมีคำว่า \"อัศวินโต๊ะกลม\" ในชื่อ หรือ ใน Text box"
+    },
+    {
+      "constraint_id": "mia_symbol_constraint",
+      "trigger_cards": [
+        {
+          "card_id": "SD01-005",
+          "card_name": "เมียพระอิศวร"
+        }
+      ],
+      "scope": "all_avatars_in_deck",
+      "requirement": {
+        "symbol_or_text_contains_symbol": "เทพ"
+      },
+      "description_th": "หากใช้ [เมียฯ] ONLY#1 Avatar ทั้งเด็คต้องเป็น [เทพ] หรือมี [เทพ] ใน Text box"
+    },
+    {
+      "constraint_id": "blood_pact_hell_symbol",
+      "trigger_cards": [
+        {
+          "card_id": "KD02-014",
+          "card_name": "สัญญาเลือด"
+        }
+      ],
+      "scope": "all_cards_in_deck",
+      "requirement": {
+        "symbol_in": [
+          "นรก"
+        ]
+      },
+      "description_th": "หากใช้ [สัญญาเลือด] ONLY#1 ในเด็คจะต้องมี Symbol เป็นเผ่า [นรก] เท่านั้น"
+    }
+  ]
+}

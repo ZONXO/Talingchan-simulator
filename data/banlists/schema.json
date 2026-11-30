@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Battle of Talingchan Banlist (การ์ดบาป) Schema",
+  "type": "object",
+  "required": [
+    "version",
+    "effective_date_th",
+    "applies_to_side_deck",
+    "banned",
+    "limited_1",
+    "limited_2",
+    "choice_groups",
+    "deck_constraints"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Version ID e.g. 2569-12 (BE) or 2026-12 (CE)"
+    },
+    "effective_date_th": {
+      "type": "string",
+      "description": "Thai label e.g. ประจำเดือนธันวาคม 69"
+    },
+    "applies_to_side_deck": {
+      "type": "boolean",
+      "default": true,
+      "description": "Per Floor Rules, all Banlist rules apply to Side Deck as well."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["template", "verified"],
+      "description": "Whether all card_id entries have been verified against the card database."
+    },
+    "banned": {
+      "type": "array",
+      "description": "การ์ดบาป ห้ามใช้งาน (max 0 copies in Main + Side)",
+      "items": { "$ref": "#/$defs/cardRef" }
+    },
+    "limited_1": {
+      "type": "array",
+      "description": "ใส่ได้ 1 ใบ (max 1 copy in Main + Side)",
+      "items": { "$ref": "#/$defs/cardRef" }
+    },
+    "limited_2": {
+      "type": "array",
+      "description": "ใส่ได้ 2 ใบ (max 2 copies in Main + Side)",
+      "items": { "$ref": "#/$defs/cardRef" }
+    },
+    "choice_groups": {
+      "type": "array",
+      "description": "เงื่อนไขพิเศษ: เลือกใส่ (cannot run cards from different options in the same group together)",
+      "items": {
+        "type": "object",
+        "required": ["group_id", "rule_type", "options"],
+        "properties": {
+          "group_id": { "type": "string" },
+          "rule_type": {
+            "type": "string",
+            "enum": ["choose_one_card", "choose_one_set"]
+          },
+          "description": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/cardRef" }
+          }
+        }
+      }
+    },
+    "deck_constraints": {
+      "type": "array",
+      "description": "เงื่อนไขพิเศษทั้งเด็ค (if trigger card is in Deck/Side, entire Deck must satisfy constraint)",
+      "items": {
+        "type": "object",
+        "required": ["constraint_id", "trigger_cards", "scope", "requirement"],
+        "properties": {
+          "constraint_id": { "type": "string" },
+          "trigger_cards": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/cardRef" }
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["all_avatars_in_deck", "all_cards_in_deck"],
+            "description": "Which cards in the deck must match the requirement."
+          },
+          "requirement": {
+            "type": "object",
+            "properties": {
+              "name_or_text_contains": { "type": "string" },
+              "symbol_in": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "symbol_or_text_contains_symbol": { "type": "string" }
+            }
+          },
+          "description_th": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "cardRef": {
+      "type": "object",
+      "required": ["card_name"],
+      "properties": {
+        "card_id": {
+          "type": ["string", "null"],
+          "description": "Official set code from bottcg.com e.g. SD01-001"
+        },
+        "card_name": { "type": "string" },
+        "is_new": { "type": "boolean", "default": false },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

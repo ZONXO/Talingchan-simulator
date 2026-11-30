@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battle of Talingchan — Deck Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-badge">BOT</div>
+        <div class="brand-text">
+          <span class="brand-title">Battle of Talingchan</span>
+          <span class="brand-sub">Deck Builder</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="field-group deck-name-group">
+          <label for="deckNameInput" class="sr-only">ชื่อเด็ค</label>
+          <input
+            id="deckNameInput"
+            type="text"
+            class="input-control deck-name-input"
+            value="เด็คใหม่"
+            placeholder="ชื่อเด็ค..."
+          />
+        </div>
+
+        <div class="field-group">
+          <select id="formatSelect" class="input-control" title="รูปแบบการแข่งขัน">
+            <option value="BO1">BO1</option>
+            <option value="BO3">BO3</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <select id="banlistSelect" class="input-control" title="การ์ดบาป (Banlist)">
+            <option value="2569-12">Banlist 2569-12</option>
+          </select>
+        </div>
+
+        <button
+          id="statusPillBtn"
+          type="button"
+          class="status-pill status-invalid"
+          title="คลิกเพื่อดูรายละเอียดการตรวจสอบเด็ค"
+        >
+          <span id="statusPillText">✗ พบข้อผิดพลาด</span>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnNewDeck" type="button" class="btn btn-ghost" title="สร้างเด็คใหม่">
+          + เด็คใหม่
+        </button>
+        <button id="btnImportModal" type="button" class="btn btn-secondary">
+          นำเข้าด้วยรหัสเด็ค
+        </button>
+        <button id="btnExportModal" type="button" class="btn btn-secondary">
+          &lt;/&gt; ดูรหัสเด็ค
+        </button>
+        <button id="btnSaveDeck" type="button" class="btn btn-primary">
+          บันทึกเด็ค
+        </button>
+        <button id="btnSavedDecks" type="button" class="btn btn-ghost">
+          เด็คที่บันทึกไว้
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary & Sort Toolbar -->
+    <section class="toolbar">
+      <div class="summary-badges" id="summaryBadges">
+        <span class="badge badge-type">Avatar <strong id="cntAvatar">0</strong></span>
+        <span class="badge badge-type">Magic <strong id="cntMagic">0</strong></span>
+        <span class="badge badge-type">Construct <strong id="cntConstruct">0</strong></span>
+        <span class="badge badge-zone" id="badgeLife">LIFE <strong id="cntLife">0/5</strong></span>
+        <span class="badge badge-zone" id="badgeMain">Main <strong id="cntMain">0/50</strong></span>
+        <span class="badge badge-zone hidden" id="badgeSide">Side <strong id="cntSide">0/15</strong></span>
+      </div>
+
+      <div class="sort-bar">
+        <span class="sort-label">เรียงตาม:</span>
+        <div class="sort-pills" id="sortPills">
+          <button type="button" class="sort-pill active" data-sort="recommended">แนะนำ</button>
+          <button type="button" class="sort-pill" data-sort="type">ประเภท</button>
+          <button type="button" class="sort-pill" data-sort="name">ชื่อ</button>
+          <button type="button" class="sort-pill" data-sort="cost">ค่าร่าย</button>
+          <button type="button" class="sort-pill" data-sort="gem">เจม</button>
+          <button type="button" class="sort-pill" data-sort="color">สี</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <main class="workspace">
+      <!-- Left: Visual Deck Grids -->
+      <section class="deck-canvas">
+        <!-- LIFE Cards -->
+        <div class="zone-panel">
+          <div class="zone-header">
+            <h2>ไลฟ์การ์ด <span class="zone-count" id="lifeHeaderCount">(0/5)</span></h2>
+            <span class="zone-hint">ใส่ได้ 5 ใบ ชื่อไม่ซ้ำกัน</span>
+          </div>
+          <div class="card-grid card-grid-life" id="lifeGrid">
+            <div class="empty-zone">ยังไม่มีไลฟ์การ์ด — ค้นหาหรือนำเข้ารหัสเด็ค</div>
+          </div>
+        </div>
+
+        <!-- Main Deck -->
+        <div class="zone-panel">
+          <div class="zone-header">
+            <h2>การ์ดหลัก <span class="zone-count" id="mainHeaderCount">(0/50)</span></h2>
+            <span class="zone-hint">ต้องมีครบ 50 ใบ และ Only #1 1 ใบ</span>
+          </div>
+          <div class="card-grid" id="mainGrid">
+            <div class="empty-zone">ยังไม่มีการ์ดหลัก — เพิ่มการ์ดจากแถบค้นหาด้านขวา</div>
+          </div>
+        </div>
+
+        <!-- Side Deck (shown in BO3 or if non-empty) -->
+        <div class="zone-panel hidden" id="sideZonePanel">
+          <div class="zone-header">
+            <h2>Side Deck <span class="zone-count" id="sideHeaderCount">(0/15)</span></h2>
+            <span class="zone-hint">ใช้ได้เฉพาะรูปแบบ BO3 (สูงสุด 15 ใบ)</span>
+          </div>
+          <div class="card-grid" id="sideGrid">
+            <div class="empty-zone">ยังไม่มีการ์ดใน Side Deck</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Overview, Validation & Card Search -->
+      <aside class="side-panel">
+        <!-- Deck Overview & Validation -->
+        <section class="panel-card" id="overviewPanel">
+          <div class="panel-header">
+            <h3>ภาพรวมเด็ค</h3>
+            <span class="panel-sub" id="avgCostText">ค่าร่ายเฉลี่ย: 0.00</span>
+          </div>
+
+          <div class="curves-grid">
+            <div class="curve-block">
+              <div class="curve-title">Cost Curve (ค่าร่าย)</div>
+              <div class="bar-chart" id="costCurveChart"></div>
+            </div>
+            <div class="curve-block">
+              <div class="curve-title">GEM Curve (เจม)</div>
+              <div class="bar-chart" id="gemCurveChart"></div>
+            </div>
+          </div>
+
+          <div class="type-breakdown" id="typeBreakdown"></div>
+
+          <div class="validation-box" id="validationBox">
+            <div class="validation-header">
+              <span>ผลการตรวจสอบกฎ</span>
+              <span id="validationSummaryBadge" class="val-badge">รอตรวจสอบ</span>
+            </div>
+            <ul class="validation-list" id="validationList"></ul>
+          </div>
+        </section>
+
+        <!-- Card Search -->
+        <section class="panel-card search-panel">
+          <div class="panel-header">
+            <h3>ค้นหาการ์ดเพิ่มเข้าเด็ค</h3>
+            <span class="panel-sub" id="searchCountText">0 ใบ</span>
+          </div>
+
+          <div class="search-controls">
+            <input
+              id="searchInput"
+              type="text"
+              class="input-control search-input"
+              placeholder="พิมพ์ชื่อการ์ด..."
+            />
+            <div class="filter-row">
+              <select id="filterType" class="input-control">
+                <option value="">ทุกประเภท</option>
+                <option value="Avatar">Avatar</option>
+                <option value="Magic">Magic</option>
+                <option value="Construct">Construct</option>
+                <option value="LIFE">LIFE</option>
+              </select>
+              <select id="filterColor" class="input-control">
+                <option value="">ทุกสี</option>
+                <option value="แดง">แดง</option>
+                <option value="ฟ้า">ฟ้า</option>
+                <option value="เขียว">เขียว</option>
+                <option value="ม่วง">ม่วง</option>
+              </select>
+              <select id="filterSymbol" class="input-control">
+                <option value="">ทุกสัญลักษณ์</option>
+                <option value="เทพ">เทพ</option>
+                <option value="มังกร">มังกร</option>
+                <option value="คน">คน</option>
+                <option value="ทหาร">ทหาร</option>
+                <option value="จอมเวทย์">จอมเวทย์</option>
+                <option value="ผี">ผี</option>
+                <option value="นรก">นรก</option>
+                <option value="ยักษ์">ยักษ์</option>
+                <option value="สัตว์">สัตว์</option>
+                <option value="สัตว์วิเศษ">สัตว์วิเศษ</option>
+                <option value="หุ่นยนต์">หุ่นยนต์</option>
+                <option value="ไซเบอร์">ไซเบอร์</option>
+                <option value="เอเลี่ยน">เอเลี่ยน</option>
+                <option value="สิ่งก่อสร้าง">สิ่งก่อสร้าง</option>
+                <option value="ต้นไม้">ต้นไม้</option>
+                <option value="แมลง">แมลง</option>
+                <option value="ปลา">ปลา</option>
+                <option value="กะปอม">กะปอม</option>
+                <option value="เปรต">เปรต</option>
+                <option value="ฤษี">ฤษี</option>
+                <option value="ต่างชาติ">ต่างชาติ</option>
+                <option value="รัททาทุย">รัททาทุย</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="search-results" id="searchResults">
+            <div class="empty-zone">กำลังโหลดรายการการ์ด...</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Modal: Export Deck Code -->
+  <div id="exportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>รหัสเด็ค (bottcg.com)</h3>
+        <button type="button" class="modal-close" data-close-modal="exportModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-summary" id="exportSummaryText">0 การ์ดหลัก + 0 ไลฟ์การ์ด + 0 Side Deck</p>
+        <textarea id="exportCodeTextarea" class="code-textarea" readonly rows="16"></textarea>
+      </div>
+      <div class="modal-footer">
+        <span id="copyConfirmText" class="copy-confirm hidden">✓ คัดลอกรหัสแล้ว!</span>
+        <button type="button" class="btn btn-ghost" data-close-modal="exportModal">ปิด</button>
+        <button id="btnCopyCode" type="button" class="btn btn-primary">คัดลอกรหัส</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Import Deck Code -->
+  <div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>นำเข้าด้วยรหัสเด็ค</h3>
+        <button type="button" class="modal-close" data-close-modal="importModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="importCodeTextarea" class="field-label">วางรหัสเด็คจาก bottcg.com</label>
+        <textarea
+          id="importCodeTextarea"
+          class="code-textarea"
+          rows="14"
+          placeholder="# ชื่อเด็ค&#10;&#10;# Main Deck&#10;3x BT09-026-C&#10;...&#10;&#10;# Life Cards&#10;1x BT05-071-C"
+        ></textarea>
+        <label class="checkbox-row">
+          <input id="importSaveCheckbox" type="checkbox" />
+          <span>บันทึกลงฐานข้อมูล PostgreSQL ทันที</span>
+        </label>
+        <div id="importErrorBox" class="error-banner hidden"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="importModal">ยกเลิก</button>
+        <button id="btnConfirmImport" type="button" class="btn btn-primary">นำเข้าเด็ค</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Saved Decks -->
+  <div id="savedDecksModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3>เด็คที่บันทึกไว้</h3>
+        <button type="button" class="modal-close" data-close-modal="savedDecksModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="savedDecksList" class="saved-decks-list">
+          <div class="empty-zone">กำลังโหลด...</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="savedDecksModal">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
